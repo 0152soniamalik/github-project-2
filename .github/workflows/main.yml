@@ -1,0 +1,24 @@
+name: Check HTML File
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check if index.html exists
+        run: |
+          if [ -f "index.html" ]; then
+            echo "✅ index.html exists."
+          else
+            echo "❌ index.html not found."
+            exit 1
+          fi
